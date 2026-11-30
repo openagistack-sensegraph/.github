@@ -4,7 +4,7 @@
 
 ### Intelligence into the products
 
-**The Semantic Intelligence layer for enterprise AI**
+**The Semantic Intelligence for enterprise AI**
 
 *From AI that sounds right to AI that understands.*
 *Give your AI the context your people already carry.*
