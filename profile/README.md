@@ -108,6 +108,10 @@ Every fact retrieved carries its provenance receipt, timestamp, and active ontol
 
 ---
 
+[![SenseGraph 6-Stage Pipeline](../assets/openagi-semantics-sensegraph.png)](https://go.openagistack.com)
+
+---
+
 ## Why SenseGraph
 
 | Without SenseGraph | With SenseGraph |
@@ -124,6 +128,8 @@ Every fact retrieved carries its provenance receipt, timestamp, and active ontol
 ## Learn More
 
 Product page: [openagistack.com](https://go.openagistack.com)
+
+[![SenseGraph 6-Stage Pipeline](../assets/openagi-stack-business-context.png)](https://go.openagistack.com)
 
 ---
 
