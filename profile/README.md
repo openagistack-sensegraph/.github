@@ -15,9 +15,11 @@
 
 ## Overview
 
-Natural human language is messy, casual, and ambiguous. **SenseGraph** translates unstructured user queries into grounded, deterministic **knowledge graphs** and **scoped vector retrieval**, so agents can act on meaning rather than surface text.
+Natural human language is messy, casual, and ambiguous. **SenseGraph** resolves unstructured user queries to concepts in a governed **knowledge graph** and retrieves only the **context scoped to them**, so agents can act on meaning rather than surface text.
 
-Start with ready-made **ontology starter packs** such as **Enterprise Core** and Industry related packs like **Healthcare Core**, written in **Turtle** or **RDF/XML**. Then shape them into a semantic intelligence that is fully grounded in your organization's approved vocabulary.
+*Next* marks what is on the roadmap and not live yet.
+
+Start with ready-made **ontology starter packs** such as **Enterprise Core** and Industry related packs like **Healthcare Core**, written in **Turtle** or **RDF/XML**. Then shape them into a semantic intelligence that is fully grounded in your organization's own vocabulary.
 
 [![SenseGraph 6-Stage Pipeline](../assets/semantic-intelligence-sensegraph.png)](https://www.openagistack.com/images/products/semantic-intelligence-sensegraph.png)
 
@@ -31,11 +33,11 @@ Raw user input is resolved into unambiguous concepts with persistent URIs.
 
 The ontology graph defines strict, deterministic boundaries for what is relevant.
 
-Vector and keyword engines rank results only inside those boundaries.
+Retrieval stays inside those boundaries. *Next:* vector and keyword engines rank text within them.
 
-Every fact that reaches the model carries provenance, a timestamp, and the active ontology version.
+Every concept that reaches the model carries its reference and version, and every run leaves a receipt of what it used.
 
-The result is an agent that knows what the user meant, can explain how it got there, and stays inside the vocabulary your domain experts have approved.
+The result is an agent that knows what the user meant, can explain how it got there, and stays inside the vocabulary your domain experts govern.
 
 ---
 
@@ -56,12 +58,12 @@ Starter packs are a foundation, not a ceiling. Extend them with your own concept
 
 | Stage | Name | What it does |
 |:-----:|------|--------------|
-| **1** | **Normalize** *(String Ingestion)* | Cleans case, applies Unicode normalization, fixes punctuation anomalies, and reduces words to linguistic lemmas from raw human input. |
-| **2** | **Concept Resolution** *(Concepts, Not Strings)* | Matches exact labels, synonyms, fuzzy variants, and vector embeddings to resolve inputs into unambiguous, persistent URIs. |
+| **1** | **Normalize** *(String Ingestion)* | Cleans case and punctuation in raw human input. *Next:* Unicode normalization and linguistic lemmas. |
+| **2** | **Concept Resolution** *(Concepts, Not Strings)* | Matches exact labels, synonyms, and fuzzy variants to resolve inputs into unambiguous, persistent URIs. *Next:* vector embeddings. |
 | **3** | **Confidence Policy** *(Tri-State Guardrails)* | Evaluates certainty. High-confidence concepts auto-resolve, medium-confidence concepts come with a stated assumption, and low-confidence concepts are disambiguated by asking the user. |
-| **4** | **Bounded Expansion** *(Constrained Traversal)* | Traverses ontology relationships (`narrower`, `broader`, `related`) along whitelisted paths, strictly capped at 1 to 2 hops. |
-| **5** | **Scoped Retrieval** *(Graph Narrows, Vectors Rank)* | Applies graph concept and facet boundaries to filter the search space before vector and keyword engines rank relevant chunks. |
-| **6** | **Context Packaging** *(Token-Budgeted Grounding)* | Compiles verbalized graph facts, verified text chunks, and PROV-O audit trails into token-budgeted prompt envelopes. |
+| **4** | **Bounded Expansion** *(Constrained Traversal)* | Traverses ontology relationships (such as `narrower`, `broader`, `related`), strictly capped at 1 to 2 hops. |
+| **5** | **Scoped Retrieval** *(Graph Narrows)* | Uses the graph around the resolved concepts to bound what may be retrieved. *Next:* vector and keyword engines rank text chunks within it. |
+| **6** | **Context Packaging** *(Token-Budgeted Grounding)* | Compiles verbalized concepts, approved facts, and the passages behind them into token-budgeted prompts, with a receipt of what was used. *Next:* PROV-O receipts. |
 
 ```text
 User query
@@ -77,9 +79,9 @@ User query
                                     ▼
                           [4] Bounded Expansion (1–2 hops)
                                     ▼
-                          [5] Scoped Retrieval (graph filters, vectors rank)
+                          [5] Scoped Retrieval (graph filters; vector ranking next)
                                     ▼
-                          [6] Context Packaging (facts + chunks + PROV-O)
+                          [6] Context Packaging (concepts + facts + receipt)
                                     ▼
                              Grounded agent action
 ```
@@ -92,19 +94,19 @@ User query
 Everything resolves to persistent URIs. No more ambiguity between "ATM" (the machine) and "ATM" (the mode).
 
 ### Graph Narrows, Vectors Rank
-Ontology graphs define strict, deterministic boundaries, while vector search ranks the best matches within them.
+Ontology graphs define strict, deterministic boundaries. *Next:* vector search ranks the best matches within them.
 
 ### Bounded and Explainable
 Predictable, shallow-hop traversals with explicit reasoning paths eliminate runaway hallucinations.
 
 ### Humans Own the Vocabulary
-LLMs suggest synonyms and mappings, but domain curators have final approve/deny control.
+Domain curators have final approve/deny control. *Next:* LLMs suggest synonyms and mappings for them to review.
 
 ### Close the Loop
-Failed query resolutions and unmapped phrases automatically queue up to expand future vocabulary.
+*Next:* failed query resolutions and unmapped phrases automatically queue up to expand future vocabulary.
 
 ### Traceable and Versioned
-Every fact retrieved carries its provenance receipt, timestamp, and active ontology version.
+Every concept retrieved carries its reference and version, and every run leaves a receipt.
 
 ---
 
@@ -119,9 +121,9 @@ Every fact retrieved carries its provenance receipt, timestamp, and active ontol
 | Matches strings and hopes for the best | Resolves concepts to persistent URIs |
 | Search space is the whole corpus | Search space is narrowed by the graph first |
 | Unbounded, hard-to-audit reasoning | 1 to 2 hop traversals with explicit paths |
-| Vocabulary drifts silently | Curators approve every mapping |
-| Misses are lost | Misses feed the vocabulary backlog |
-| Answers without receipts | Provenance, timestamp, and ontology version on every fact |
+| Vocabulary drifts silently | Curators approve every release |
+| Misses are lost | *Next:* misses feed the vocabulary backlog |
+| Answers without receipts | Concept references, versions, and a receipt for every run |
 
 ---
 
