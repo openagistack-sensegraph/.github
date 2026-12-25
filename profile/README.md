@@ -15,7 +15,7 @@
 
 ## Overview
 
-Natural human language is messy, casual, and ambiguous. **SenseGraph** resolves unstructured user queries to concepts in a governed **knowledge graph** and retrieves only the **context scoped to them**, so agents can act on meaning rather than surface text.
+Natural human language is messy, casual, and ambiguous. **SenseGraph**, the Agent Interaction layer, resolves unstructured user queries to concepts in a governed **knowledge graph** and retrieves only the **context scoped to them**, so agents can act on meaning rather than surface text.
 
 *Next* marks what is on the roadmap and not live yet.
 
